@@ -1,0 +1,58 @@
+Z STAR TRADER — UPDATED WINDOWS VPS PACKAGE
+
+WHAT WAS UPDATED
+1. Copy/share and passkey copy buttons now use a reliable clipboard fallback.
+   The site-wide copy-blocking handler was removed so normal copying works.
+2. Password-protected Admin sections stay open after a correct password.
+   Each section now has a manual LOCK SECTION button.
+3. PASSKEY BACKUP stays open until its own LOCK button is pressed.
+   The Add Passkeys form also stays open until LOCK ADD PASSKEY FORM is pressed.
+4. Node.js 24+ is required. start.bat now launches the server under PM2,
+   which keeps it running in the background and restarts it after a crash.
+5. The supplied data.json and data.json.bak were carried over without changing
+   their saved account records, passkey vault, deposits, referrals or balances.
+
+START
+- Install Node.js 24 LTS or newer.
+- Double-click start.bat (or start-24h.bat).
+- First run installs PM2 globally if it is not already installed.
+- The launcher creates a Windows logon task to resurrect the saved PM2 process.
+- Keep the VPS powered on and connected to the internet for continuous service.
+
+URLS
+Website: http://localhost:3100/
+Admin:   http://localhost:3100/admin
+Health:  http://localhost:3100/api/health
+
+USEFUL COMMANDS (CMD)
+pm2 status
+pm2 logs zstartrader
+pm2 restart zstartrader
+pm2 stop zstartrader
+pm2 save
+
+DATA SAFETY
+- The live database is data.json.
+- A rolling backup is data.json.bak.
+- Do not delete either file.
+- Make an extra copy of both files before future updates.
+- Keep this package private because it contains real account records and passkey data.
+
+IMPORTANT
+A server cannot stay online if the VPS is shut down, sleeping, disconnected, or
+rebooting without starting again. PM2 handles application crashes; it does not
+provide power or internet connectivity.
+
+The requested automatic $100 credit/image after a timer was not added. The
+existing app handles deposit/withdrawal-style records, so an automatic timer
+credit could misrepresent a real payout. Any timer should be clearly labelled
+as a simulation and must not imply a guaranteed cash return.
+
+
+WEB PUSH NOTIFICATIONS UPDATE
+- Added an Enable Alerts toggle in the user's private Live Chat.
+- Added a same-origin service worker to show push notifications and open the private chat when tapped.
+- Admin replies now send a generic push alert only to subscriptions belonging to the selected user.
+- Persistent VAPID keys are created in DATA_DIR/push-vapid.json and must be backed up with data.json.
+- No third-party npm package is required; RFC 8291 encryption and VAPID signing use Node.js built-ins.
+- iPhone/iPad users must Add to Home Screen and open the installed web app before enabling notifications. HTTPS is required.

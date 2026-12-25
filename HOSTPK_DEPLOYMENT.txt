@@ -1,0 +1,51 @@
+Z STAR TRADER - HOSTING DEPLOYMENT NOTES
+========================================
+
+IMPORTANT: This package is a Node.js application, not a plain static HTML site.
+Use a HostPK VPS, or a HostPK hosting plan that explicitly supports persistent
+Node.js applications / Node.js App (cPanel). Ordinary PHP-only shared hosting
+will not run server.js.
+
+BEFORE PUBLIC LAUNCH
+1. Set NODE_ENV=production.
+2. Set ADMIN_PASSWORD to a unique secret with at least 16 characters.
+3. Set PORT to the port assigned by HostPK (if their panel provides one).
+4. Set the application startup file to server.js and Node version to 18+.
+5. Point the domain to the hosting account and configure HTTPS/SSL.
+6. Keep data.json and data.json.bak in the writable application directory.
+   They contain account data and must never be placed in a public static folder.
+7. Configure automatic backups of the data directory.
+
+RUN LOCALLY
+  npm start
+
+HEALTH CHECK
+  GET /api/health
+
+ADMIN
+  /admin
+  Use the ADMIN_PASSWORD environment variable you configured.
+
+DATA SAFETY
+- Do not delete or replace data.json when deploying an update.
+- Back up data.json before every update.
+- This version uses a local JSON file. It requires persistent writable storage
+  and is not suitable for multiple app instances sharing traffic concurrently.
+- The app blocks direct HTTP access to server.js, data.json, backups, and temp files.
+- The app refuses production startup when a strong ADMIN_PASSWORD is missing.
+
+PAYMENTS
+This is an administrative/demo request workflow, not an automatic payment gateway.
+Verify transfers independently. Do not treat simulated balances as real funds.
+
+REFERRAL DOMAIN UPDATE
+----------------------
+The dashboard referral link now always uses https://v2zstartrader.com/
+A registered user UID is appended as ?ref=UID. The referral link remains on
+the same live VPS application; do not change the backend API or database URL.
+
+GITHUB SOURCE SAFETY
+--------------------
+This source package intentionally excludes data.json and its backups. Keep the
+existing live database on the VPS in /home/admin/.zstartrader.com/data.json.
+Never upload data.json, .env, passwords, or account records to a public repo.

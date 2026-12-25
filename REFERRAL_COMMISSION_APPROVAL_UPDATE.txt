@@ -1,0 +1,13 @@
+Z STAR TRADER - REFERRAL COMMISSION APPROVAL UPDATE
+
+Admin > REFERRAL COMMISSIONS now uses one consistent approval flow:
+1. The request identifies the referral-link owner and the referred depositor.
+2. Admin enters the referred depositor's saved passkey, matching UID, and commission amount in USD.
+3. If the referred deposit is still pending, the button first activates that account using the passkey/UID pair.
+4. The server verifies that the passkey belongs to the referred account, is ACTIVE, and has the exact matching UID.
+5. Only then is the commission approved and credited to the referral-link owner's Referral Balance.
+6. The credited amount, owner balance after credit, referred user, deposit, passkey, and UID are recorded in referral reward history.
+7. The server only permits a PENDING commission to be approved once, preventing duplicate credit.
+
+Referral links use https://v2zstartrader.com/?ref=REFERRAL_CODE.
+Keep the existing production data.json and .env when deploying. Back up data.json first.

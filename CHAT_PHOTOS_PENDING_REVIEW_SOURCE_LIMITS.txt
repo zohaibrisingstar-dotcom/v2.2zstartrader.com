@@ -1,0 +1,43 @@
+Z STAR TRADER - CHAT PHOTO + REQUEST RETENTION UPDATE
+
+1) WHATSAPP-STYLE CHAT PHOTO ATTACHMENT
+- The User Website live chat now has a camera attachment button.
+- Users can select PNG, JPEG or WebP photos. The browser resizes them before upload.
+- A user can send a photo with or without a text caption.
+- Admin Messenger can view the photo and can also reply with a photo.
+- Messages and photos remain in the same private, account-scoped support conversation.
+- User photo messages still start as PENDING. Admin messages do not count as unread user messages.
+- Admin marks only user messages that actually become visible in the thread as VIEWED.
+
+2) FINANCIAL REQUESTS DO NOT AUTO-EXPIRE
+- Deposit requests remain PENDING until Admin explicitly approves or rejects them.
+- Withdrawal requests remain PENDING until Admin explicitly approves or rejects them.
+- Referral Withdrawal requests remain PENDING until Admin explicitly approves or rejects them.
+- Referral Commission requests remain PENDING until Admin explicitly approves or rejects them.
+- Pending financial requests are sorted to the top of their Admin lists.
+- A Reject action is now available for Deposit requests.
+- The 30-minute/expiry cleanup no longer expires these financial requests or automatically refunds a pending withdrawal. Rejection is the explicit action that returns reserved withdrawal balance.
+- Approved/rejected records remain in server history; completed commission rows are hidden from the pending review list but remain in the data and reward history.
+- VIP review items keep their existing 12-hour timer; this change does not alter VIP review expiry.
+
+3) FRONTEND SOURCE-VIEW LIMITATION
+- Index and Admin pages discourage casual source inspection by disabling right-click and common source/developer-tool keyboard shortcuts.
+- This is only a deterrent. Any HTML, CSS or JavaScript delivered to a browser can still be inspected through browser tools or network requests. A website cannot guarantee that View Source or developer tools are impossible to open.
+- Sensitive logic, credentials and account data must remain server-side. The server continues to block direct public access to server.js, data.json, backups and .env files. Admin API actions continue to require Admin authentication.
+- Admin page responses also include noindex and basic security headers.
+
+DEPLOYMENT SAFETY
+- The ZIP does not include production data.json or .env.
+- Back up the existing VPS server.js, index.html, admin.html, data.json and .env before uploading.
+- Upload the updated server.js, index.html and admin.html together, then restart the existing Node/PM2 service.
+- Do not replace or delete production data.json or .env.
+- Existing requests that had already been marked EXPIRED before this update remain historical EXPIRED records. Requests that are still PENDING will no longer expire automatically.
+
+TESTS RUN ON AN ISOLATED TEMPORARY DATABASE
+- Node syntax check passed for server.js.
+- Inline JavaScript syntax checks passed for index.html and admin.html.
+- User photo upload, admin photo reply and account-scoped message retrieval passed.
+- Admin viewed marking and a subsequent new PENDING user message passed.
+- Deposit, withdrawal and referral-withdrawal requests remained PENDING when old expiry timestamps were present.
+- Referral commission stayed PENDING until manual review; matching active passkey + UID approval credited the referral-link owner's Referral Balance exactly once.
+- Deposit reject endpoint passed and left the commission request pending for its own explicit review.

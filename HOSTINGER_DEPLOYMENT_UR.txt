@@ -1,0 +1,27 @@
+Z STAR TRADER — HOSTINGER DEPLOYMENT
+====================================
+
+اہم: یہ Node.js backend والی ویب سائٹ ہے۔ اسے Hostinger کے ایسے Web/Cloud پلان پر چلائیں جس میں Node.js Web App support موجود ہو، یا Hostinger VPS استعمال کریں۔ صرف عام PHP-only hosting کافی نہیں۔
+
+HOSTINGER hPanel (Node.js Web App)
+1) اپنی hosting میں Websites > Add Website > Node.js Web App منتخب کریں (اگر یہ آپ کے پلان میں دستیاب ہو)۔
+2) ZIP extract کرکے zstar-site فولڈر کا مواد application root میں upload کریں۔ package.json، server.js، index.html اور admin.html اسی root میں ہوں۔
+3) Node.js version 20 یا اس سے نیا منتخب کریں۔ Startup file: server.js۔
+4) Build/install command: npm install۔ Start command: npm start (اگر panel الگ Start command مانگے)۔
+5) Environment variables میں .env کی تمام values ڈالیں۔ Hostinger اگر PORT خود assign کرتا ہے تو panel کی PORT value استعمال کریں؛ .env کی PORT value کو panel کی value سے بدل دیں/حذف کریں۔
+6) DATA_DIR کو ایسی writable persistent directory پر رکھیں جو deploy/restart کے بعد برقرار رہے۔ اس پیکیج میں DATA_DIR=. رکھا گیا ہے تاکہ موجودہ data.json برقرار رہے؛ بہتر ہے Hostinger کے persistent writable app folder کو استعمال کریں۔ data.json اور data.json.bak کا backup لازمی رکھیں۔
+7) Domain کو app کے ساتھ attach کریں اور hPanel سے SSL/HTTPS فعال کریں۔
+8) Test: https://YOUR-DOMAIN.COM/api/health اور Admin: https://YOUR-DOMAIN.COM/admin
+
+اگر hPanel میں Node.js Web App option موجود نہیں تو یہ پیکیج عام shared hosting پر نہیں چلے گا؛ VPS پلان درکار ہوگا۔ VPS پر Node.js 20+، npm، PM2، reverse proxy (Nginx) اور SSL configure کریں۔
+
+DATA MIGRATION
+- موجودہ data.json کو محفوظ رکھیں۔ اسے نئی deployment کے data/ فولڈر میں رکھیں، مگر پہلے backup بنائیں۔
+- ایک ہی JSON database کو بیک وقت متعدد app instances پر نہ چلائیں۔
+- data.json میں صارفین کا ڈیٹا ہے؛ اسے public folder، GitHub یا کسی کو share نہ کریں۔
+
+SECURITY
+- .env میں credentials ہیں؛ اسے public Git repository یا کسی shared screenshot میں شامل نہ کریں۔
+- اس ZIP کے .env میں نئے randomly generated passwords ہیں۔ Admin login کے لیے ADMIN_PASSWORD استعمال کریں؛ باقی TAB_PASSWORD_* متعلقہ admin tabs کے passwords ہیں۔
+- پہلی deployment کے بعد ان passwords کو hPanel Environment Variables میں محفوظ طریقے سے تبدیل کریں۔
+- یہ simulated/admin workflow ہے، حقیقی payment gateway نہیں۔

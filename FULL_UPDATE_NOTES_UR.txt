@@ -1,0 +1,16 @@
+Z STAR TRADER — FULL UPDATE PACKAGE
+
+Included updates:
+1. Latest full website/backend package from the supplied HOSTINGER_READY ZIP.
+2. Latest admin.html with masked saved passkeys and copy/paste workflow for deposit/withdrawal forms.
+3. Demo reference rates: $100=$0.17/hour, $300=$0.52/hour, $500=$0.87/hour, $1000=$1.75/hour. No $1500 tier.
+4. Replaced data.json and data.json.bak with the two latest data files supplied by the owner.
+
+IMPORTANT SECURITY / INSTALLATION:
+- This archive intentionally does NOT contain the live .env file. Do not overwrite or delete the existing .env on the VPS. Use the existing VPS .env. .env.example is only a template.
+- This archive contains private user records, passkeys, and account data. Keep it private; do not upload it to GitHub or share it.
+- Before deploying, back up the current VPS folder and its current data.json.
+- If your live VPS has newer records than the uploaded data files, do NOT replace the live data.json with this archive's data.json; merge/retain the newer live data first.
+- Upload/extract the package to a separate temporary folder first. Compare and deploy files after backup.
+- Do not overwrite .env. Keep the current server environment settings.
+- The masked UI hides passkeys on screen, but authorized copy/paste necessarily places the selected passkey into the target form. Keep admin access protected.

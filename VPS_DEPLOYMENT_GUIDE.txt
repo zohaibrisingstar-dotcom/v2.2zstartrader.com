@@ -1,0 +1,94 @@
+Z STAR TRADER - VPS DEPLOYMENT
+==============================
+
+THIS IS A NODE.JS APP
+Do not upload it as a static-only HTML website. The server must remain running.
+The package uses Node.js built-ins only; no npm packages are required.
+
+LINUX VPS (Ubuntu/Debian)
+-------------------------
+1. Upload/extract the zstar-site folder into a private app directory, e.g.:
+     /var/www/zstartrader
+2. Install Node.js 26+ and PM2:
+     sudo npm install -g pm2
+3. From the app folder run:
+     chmod +x start-vps.sh
+     ./start-vps.sh
+   Enter a unique admin password of at least 16 characters when prompted.
+4. Check the service:
+     pm2 status
+     curl http://127.0.0.1:3100/api/health
+5. Configure Nginx/Apache as a reverse proxy to 127.0.0.1:3100 and enable HTTPS.
+   Do not expose the Node port directly if a reverse proxy is available.
+6. Allow inbound ports 80 and 443 in the VPS firewall. Keep port 3100 private.
+7. PM2 commands:
+     pm2 logs zstartrader
+     pm2 restart zstartrader
+     pm2 stop zstartrader
+     pm2 save
+
+WINDOWS VPS
+-----------
+1. Install Node.js 26+.
+2. Open CMD in the extracted zstar-site folder.
+3. Set a strong admin password in that CMD window:
+     set NODE_ENV=production
+     set ADMIN_PASSWORD=YOUR_UNIQUE_PASSWORD_AT_LEAST_16_CHARS
+     set PORT=3100
+4. Start the server:
+     node server.js
+5. Use Windows Task Scheduler or a Windows service manager for automatic restart.
+   The included start.bat is a convenient LOCAL launcher and opens browser tabs;
+   it is not a production process supervisor.
+
+DOMAIN / HTTPS
+--------------
+Point your domain DNS records to the VPS public IP. Configure a reverse proxy
+(Nginx/Apache/IIS) and issue an SSL certificate. The Node app listens on 0.0.0.0
+and defaults to port 3100; PORT can be set by the host environment.
+
+DATABASE / BACKUPS
+------------------
+The app stores its database in DATA_DIR/data.json. On Linux VPS, start-vps.sh
+uses ./data by default. Keep this directory writable by the app user and back
+it up regularly. Do not overwrite or delete data.json during code updates.
+This JSON-file database is intended for one app instance only; do not run
+multiple concurrent instances against the same data file.
+
+ADMIN
+-----
+Open https://YOUR-DOMAIN/admin after the domain and HTTPS are configured.
+The admin password is the one entered into start-vps.sh.
+Never use the development password on a public server.
+
+HEALTH CHECK
+------------
+https://YOUR-DOMAIN/api/health
+
+LATEST UPDATE - REFERRAL WITHDRAWALS AND USER ACCOUNT DETAILS
+-------------------------------------------------------------
+- Referral withdrawal amount is reserved/deducted from the user's referral
+  balance immediately when the request is submitted.
+- If Admin approves it, the reserved amount remains deducted.
+- If Admin rejects it, the amount is returned to the same user's referral
+  balance once. Expired pending requests are also refunded once.
+- A new USER ACCOUNT DETAILS tab in Admin lets you search by Gmail/email and
+  inspect account status, referral and simulated balances, passkeys/UIDs,
+  deposit history, withdrawal history, referral withdrawal history, VIP
+  counts/statuses and referral reward history.
+- User passwords remain hashed and are never displayed.
+
+DASHBOARD APPROVED PASSKEY BOX
+- The dashboard now shows an APPROVED WITHDRAWAL PASSKEYS box below the existing dashboard cards.
+- It loads the logged-in user's passkeys directly from GET /api/me on the server.
+- Only passkeys whose server status is ACTIVE appear as SERVER APPROVED, with UID and current balance.
+- The box refreshes every 10 seconds. A passkey added/approved in Admin appears after the next refresh.
+
+
+WEB PUSH NOTIFICATIONS
+----------------------
+- Users enable notifications from the 🔔 Enable Alerts button in their private Live Chat.
+- HTTPS is required. For iPhone/iPad, users must first Add to Home Screen and then open the installed web app before allowing notifications (iOS/iPadOS 16.4+).
+- On first server start, the app creates DATA_DIR/push-vapid.json with its persistent VAPID signing keys. Keep this file private and preserve the exact same file across code updates, restarts, and backups. Do not put it in a public web folder or share it.
+- Push subscriptions are saved in DATA_DIR/data.json. Back up both files together. If either the VAPID key file or subscription records are lost, users may need to enable notifications again.
+- Admin replies send a generic "Admin has replied" push notification to only that user's registered devices; message text is not exposed in the notification preview.
